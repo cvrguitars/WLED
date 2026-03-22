@@ -207,6 +207,11 @@
 #include "../usermods/usermod_v2_auto_playlist/usermod_v2_auto_playlist.h"
 #endif
 
+// Playlist controller usermod
+#ifdef USERMOD_PLAYLIST_CONTROLLER
+#include "../usermods/playlist_controller/usermod_playlist_controller.h"
+#endif
+
 void registerUsermods()
 {
   /*
@@ -407,6 +412,10 @@ void registerUsermods()
 
 #ifdef USERMOD_AUTO_PLAYLIST
   usermods.add(new AutoPlaylistUsermod(false));
+#endif
+
+#ifdef USERMOD_PLAYLIST_CONTROLLER
+  usermods.add(new PlaylistControllerUsermod());
 #endif
 
 
