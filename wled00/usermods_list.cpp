@@ -212,6 +212,11 @@
 #include "../usermods/playlist_controller/usermod_playlist_controller.h"
 #endif
 
+// Audio effects processor usermod (guitar-optimized)
+#ifdef USERMOD_AUDIO_EFFECTS_PROCESSOR
+#include "../usermods/audio_effects_processor/usermod_audio_effects_processor.h"
+#endif
+
 void registerUsermods()
 {
   /*
@@ -416,6 +421,10 @@ void registerUsermods()
 
 #ifdef USERMOD_PLAYLIST_CONTROLLER
   usermods.add(new PlaylistControllerUsermod());
+#endif
+
+#ifdef USERMOD_AUDIO_EFFECTS_PROCESSOR
+  usermods.add(new AudioEffectsProcessor());
 #endif
 
 

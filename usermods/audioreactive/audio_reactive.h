@@ -280,6 +280,11 @@ void FFTcode(void * parameter);             // audio processing task: read sampl
 static void runMicFilter(uint16_t numSamples, float *sampleBuffer);          // pre-filtering of raw samples (band-pass)
 static void postProcessFFTResults(bool noiseGateOpen, int numberOfChannels, bool i2sFastpath); // post-processing and post-amp of GEQ channels
 
+// Forward declaration for audio effects processor (if enabled)
+#ifdef USERMOD_AUDIO_EFFECTS_PROCESSOR
+void applyAudioEffects(float *vReal, uint16_t samplesFFT);
+#endif
+
 
 static TaskHandle_t FFT_Task = nullptr;
 
@@ -642,6 +647,12 @@ void FFTcode(void * parameter)
       sampleCount = samplesFFT_2;
     }
     #endif
+    
+    // Apply guitar audio effects (if enabled) - BEFORE filtering
+    #ifdef USERMOD_AUDIO_EFFECTS_PROCESSOR
+    applyAudioEffects(vReal, samplesFFT);
+    #endif
+    
     // band pass filter - can reduce noise floor by a factor of 50
     // downside: frequencies below 100Hz will be ignored
    bool doDCRemoval = false; // DCRemove is only necessary if we don't use any kind of low-cut filtering
